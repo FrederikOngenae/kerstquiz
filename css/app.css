@@ -1,4 +1,18 @@
 /* Kerstquiz builder -- styled after "Form kerstquiz.pptx" */
+/* Web fonts served from this site (not Google Fonts: no visitor IP goes to Google).
+   The same files are used for the answer-sheet PDFs (answersheet.js). */
+@font-face {
+  font-family: 'Abril Fatface';
+  src: url('../assets/fonts/AbrilFatface-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cookie';
+  src: url('../assets/fonts/Cookie-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
 :root {
   --green-dark: #0b423d;
   --green-deep: #08332f;

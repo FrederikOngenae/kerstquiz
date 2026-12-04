@@ -1,5 +1,6 @@
 // Email confirmation before the download. The only data that leaves the browser is
-// name, email, consent and language (never quiz content). The endpoint mails a link
+// name, email, consent and language, plus, only if the visitor ticked the share box,
+// their text questions with names masked (share.js). The endpoint mails a link
 // <site>?verify=<token>; opening it in this browser confirms the address, and the
 // quiz (autosaved here by draft.js) is built right away.
 //
@@ -8,21 +9,24 @@
 // Access-Control-Allow-Origin.
 //   action=request, name, email, consent (true|false), lang (nl|en), page
 //       -> { "ok": true } | { "ok": false, "error": "..." }
-//   action=verify, token
+//   action=verify, token [, questions, lang]
 //       -> { "ok": true, "email": "..." } | { "ok": false, "error": "..." }
+//       questions (only with the visitor's opt-in): JSON array of masked text questions,
+//       [{ "type": "mc"|"open", "q", "options"?, "correct"? (A-D), "answer"?, "masked" }],
+//       at most 50 and 30,000 characters. Storing them never changes the answer.
 //   error: invalid | expired | rate | send
 // `page` is only used by the local stand-in; the real endpoint links to its own fixed
 // site URL (Workflow/HOSTING.md), so it cannot be made to mail other links.
 
 export const CONFIG = {
-  // The Make.com webhook URL (Workflow/HOSTING.md, part 2).
-  // null: on localhost the stand-in /mock-lead of serve.py and the test runner is used;
-  // anywhere else the gate shows an error, so a deploy without endpoint cannot be skipped.
-  leadEndpoint: null,
+  // The Make.com webhook URL (Workflow/HOSTING.md, part 2). On localhost it is never used:
+  // there the stand-in /mock-lead of serve.py and the test runner answers, so local tests
+  // never send real mail. null on a real host: the gate shows an error.
+  leadEndpoint: 'https://hook.eu2.make.com/punvvqq8viiypdsoxd7ba1qg1ou18lwx',
 };
 
 const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-const endpoint = () => CONFIG.leadEndpoint || (LOCAL ? '/mock-lead' : null);
+const endpoint = () => (LOCAL ? '/mock-lead' : CONFIG.leadEndpoint);
 
 const DAY = 86400000;
 const PENDING_DAYS = 7; // same lifetime as the token in the mail
@@ -56,8 +60,8 @@ export function requestLink({ name, email, consent }, lang) {
 }
 
 /** Check the token from a mailed link. */
-export function verifyToken(token) {
-  return call({ action: 'verify', token });
+export function verifyToken(token, questions = '', lang = '') {
+  return call(questions ? { action: 'verify', token, questions, lang } : { action: 'verify', token });
 }
 
 // ---- remembered in this browser --------------------------------------------------------
@@ -81,8 +85,15 @@ export function pendingLead() {
   const p = read('kq-pending');
   return p && p.email && Date.now() - (p.at || 0) < PENDING_DAYS * DAY ? p : null;
 }
-export const setPending = (lead) => write('kq-pending', { name: lead.name, email: lead.email, consent: !!lead.consent, at: Date.now() });
+export const setPending = (lead) => write('kq-pending', {
+  name: lead.name, email: lead.email, consent: !!lead.consent, shareQuestions: !!lead.shareQuestions, at: Date.now(),
+});
 export const clearPending = () => write('kq-pending', null);
+/** The share box was (un)ticked: a link that is already in the mailbox follows the new choice. */
+export function updatePendingShare(shareQuestions) {
+  const p = read('kq-pending');
+  if (p) write('kq-pending', { ...p, shareQuestions: !!shareQuestions });
+}
 
 // ---- other tabs ------------------------------------------------------------------------
 // The link usually opens in a new tab while the first tab still shows "check your inbox".

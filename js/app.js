@@ -1,15 +1,16 @@
 // Kerstquiz builder UI. All content stays in the browser; only the email gate
 // (lead.js) sends name + email, never quiz content. The download starts after the
 // address is confirmed via the mailed link, opened in this browser.
-import { buildDeck, LIMITS } from './generator.js?v=e03eb3a781';
-import { UI, QUESTION_TYPES } from './i18n.js?v=e03eb3a781';
-import { extOf, videoCodec } from './media.js?v=e03eb3a781';
-import { buildAnswerSheet } from './answersheet.js?v=e03eb3a781';
-import { loadDraft, saveDraft, clearDraft, fileId } from './draft.js?v=e03eb3a781';
+import { buildDeck, LIMITS } from './generator.js?v=ad8bc45fca';
+import { UI, QUESTION_TYPES } from './i18n.js?v=ad8bc45fca';
+import { collectShared, sharePayload } from './share.js?v=ad8bc45fca';
+import { extOf, videoCodec } from './media.js?v=ad8bc45fca';
+import { buildAnswerSheet } from './answersheet.js?v=ad8bc45fca';
+import { loadDraft, saveDraft, clearDraft, fileId } from './draft.js?v=ad8bc45fca';
 import {
-  requestLink, verifyToken, isVerified, rememberVerified, pendingLead, setPending, clearPending,
+  requestLink, verifyToken, isVerified, rememberVerified, pendingLead, setPending, clearPending, updatePendingShare,
   channel, announceVerified,
-} from './lead.js?v=e03eb3a781';
+} from './lead.js?v=ad8bc45fca';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 const MC_TYPES = ['mc', 'mc_img', 'audio'];
@@ -839,6 +840,9 @@ function showGateForm(m, prefill) {
   const nameIn = h('input', { class: 'pill-input', type: 'text', required: true, autocomplete: 'name', placeholder: T.gateName, 'aria-label': T.gateName });
   const mailIn = h('input', { class: 'pill-input', type: 'email', required: true, autocomplete: 'email', placeholder: T.gateEmail, 'aria-label': T.gateEmail });
   const consent = h('input', { type: 'checkbox' });
+  const canShare = sharedQuestions().length > 0;
+  // Unticking withdraws the opt-in at once, also for a link already mailed (even on Cancel).
+  const share = canShare ? h('input', { type: 'checkbox', class: 'share', onchange: (e) => updatePendingShare(e.target.checked) }) : null;
   const honeypot = h('input', { type: 'text', tabindex: '-1', autocomplete: 'off', name: 'website' });
   const submit = h('button', { class: 'big-btn', type: 'submit' }, T.gateSubmit);
   const form = h('form', {
@@ -849,7 +853,7 @@ function showGateForm(m, prefill) {
       err.textContent = '';
       if (!nameIn.value.trim()) { err.textContent = T.errors.gateName; nameIn.focus(); return; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mailIn.value.trim())) { err.textContent = T.errors.email; mailIn.focus(); return; }
-      const lead = { name: nameIn.value.trim().slice(0, 100), email: mailIn.value.trim().slice(0, 200), consent: consent.checked };
+      const lead = { name: nameIn.value.trim().slice(0, 100), email: mailIn.value.trim().slice(0, 200), consent: consent.checked, shareQuestions: !!share?.checked };
       submit.disabled = true;
       submit.textContent = T.sending;
       // A filled honeypot is a bot: act as if the mail went out, send nothing.
@@ -867,6 +871,7 @@ function showGateForm(m, prefill) {
   },
   nameIn, mailIn,
   h('label', { class: 'consent' }, consent, h('span', {}, T.gateConsent)),
+  canShare ? h('label', { class: 'consent' }, share, h('span', {}, T.gateShare)) : null,
   h('div', { class: 'hp', 'aria-hidden': 'true' }, honeypot),
   err,
   h('div', { class: 'row' },
@@ -876,6 +881,7 @@ function showGateForm(m, prefill) {
   nameIn.value = (prefill && prefill.name) || state.name.trim();
   mailIn.value = (prefill && prefill.email) || '';
   consent.checked = !!(prefill && prefill.consent);
+  if (share) share.checked = !!(prefill && prefill.shareQuestions);
   (nameIn.value ? mailIn : nameIn).focus();
 }
 
@@ -919,11 +925,16 @@ channel?.addEventListener('message', (e) => {
  * Opened via the mailed link (?verify=token): confirm the address, then build the
  * quiz saved in this browser, unless a tab that is waiting for it takes over.
  */
+const sharedQuestions = () => collectShared(state.rounds, { quizName: state.name, lang: state.lang });
+
 async function handleVerify(token) {
   const T = t();
   const m = stepModal();
   m.box.replaceChildren(h('h2', {}, T.verifying), h('div', { class: 'progress busy-bar' }, h('div')));
-  const res = await verifyToken(token);
+  // Opted in to share (gate checkbox)? Send the text questions of the quiz as it is now:
+  // the version that gets downloaded. Names are masked here, before anything leaves.
+  const lead = pendingLead();
+  const res = await verifyToken(token, lead?.shareQuestions ? sharePayload(sharedQuestions()) : '', state.lang);
   if (!res.ok) {
     const network = res.error === 'network';
     m.box.replaceChildren(

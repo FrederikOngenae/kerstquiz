@@ -5,14 +5,14 @@
 import {
   NS, REL, CT_SLIDE, CT_SLIDESHOW_MAIN, MIME_PPSX, Package, parseXml, serializeXml, all, first, kids, kid, remove, fragment,
   guid, relList, addRel, resolveTarget, relativeTarget, dirOf, relsPathOf,
-} from './ooxml.js?v=e03eb3a781';
+} from './ooxml.js?v=ad8bc45fca';
 import {
   EMU_PER_IN, setMetrics, xfrmOf, insets, textStyle, pillSize, applyPill, fitLabel, planTitle,
   applyTitle, moveBy,
-} from './textfit.js?v=e03eb3a781';
-import { cropToJpeg, videoInfo, audioDuration, fallbackPoster, bytesOf, extOf } from './media.js?v=e03eb3a781';
-import { SLIDE_TEXT } from './i18n.js?v=e03eb3a781';
-import { cleanText } from './text.js?v=e03eb3a781';
+} from './textfit.js?v=ad8bc45fca';
+import { cropToJpeg, videoInfo, audioDuration, fallbackPoster, bytesOf, extOf } from './media.js?v=ad8bc45fca';
+import { SLIDE_TEXT } from './i18n.js?v=ad8bc45fca';
+import { cleanText } from './text.js?v=ad8bc45fca';
 
 const SECTION = {
   cover: 'startslide',

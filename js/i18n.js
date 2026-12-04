@@ -59,7 +59,7 @@ export const UI = {
   nl: {
     pageTitle: 'Bouw je eigen kerstquiz',
     intro: 'Typ je vragen, kies wanneer de antwoorden komen en download een kant-en-klare PowerPoint.',
-    privacy: 'Alles blijft op je computer: de presentatie wordt in je browser gemaakt en je quiz wordt in deze browser bewaard.',
+    privacy: 'Alles blijft op je computer: de presentatie wordt in je browser gemaakt. Alleen als je dat aanvinkt, delen we je tekstvragen zonder namen.',
     draftRestored: 'Je quiz van de vorige keer staat er weer.',
     draftCleared: 'Je begint met een leeg formulier.',
     startOver: 'Opnieuw beginnen',
@@ -121,6 +121,7 @@ export const UI = {
     gateName: 'Naam',
     gateEmail: 'E-mailadres',
     gateConsent: 'Smartpresentations mag mij contacteren over deze en andere presentaties.',
+    gateShare: 'Smartpresentations mag mijn tekstvragen (zonder namen) gebruiken in een terugblik op de leukste kerstquizvragen.',
     gateSubmit: 'Mail mij de downloadlink',
     sending: 'Versturen…',
     mailTitle: 'Check je mailbox',
@@ -183,7 +184,7 @@ export const UI = {
   en: {
     pageTitle: 'Build your own Christmas quiz',
     intro: 'Type your questions, choose when the answers appear and download a ready-made PowerPoint.',
-    privacy: 'Everything stays on your computer: the deck is built in your browser and your quiz is kept in this browser.',
+    privacy: 'Everything stays on your computer: the deck is built in your browser. Only if you tick the box do we share your text questions, without names.',
     draftRestored: 'Your quiz from last time is back.',
     draftCleared: 'You are starting with an empty form.',
     startOver: 'Start over',
@@ -245,6 +246,7 @@ export const UI = {
     gateName: 'Name',
     gateEmail: 'Email address',
     gateConsent: 'Smartpresentations may contact me about this and other presentations.',
+    gateShare: 'Smartpresentations may use my text questions (without names) in a look-back at the funniest Christmas quiz questions.',
     gateSubmit: 'Email me the download link',
     sending: 'Sending…',
     mailTitle: 'Check your inbox',
