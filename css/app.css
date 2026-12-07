@@ -103,8 +103,21 @@ body {
 }
 .hero .lead { margin: 0 0 12px; max-width: 34ch; color: var(--cream); font-size: 20px; font-weight: 600; }
 .hero .steps { margin: 0 0 22px; padding: 0; list-style: none; counter-reset: step; color: var(--muted); font-size: 17px; max-width: 40ch; }
-.hero .steps li { counter-increment: step; display: flex; gap: 12px; align-items: baseline; margin: 0 0 6px; }
-.hero .steps li::before { content: counter(step); font-family: var(--display); color: var(--cream); min-width: 1ch; }
+.hero .steps li { counter-increment: step; display: flex; gap: 12px; align-items: flex-start; margin: 0 0 8px; line-height: 1.5; }
+.hero .steps li::before {
+  content: counter(step);
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--red);
+  color: var(--cream);
+  font-family: var(--display);
+  font-size: 14px;
+  line-height: 24px;
+  text-align: center;
+}
 .hero .privacy { display: flex; gap: 10px; align-items: flex-start; margin: 0; font-size: 14px; color: var(--muted); max-width: 52ch; }
 
 /* The live cover preview: the one bold element on the page. */
@@ -321,20 +334,23 @@ button:focus-visible, .upload:focus-within, .choice:focus-within {
 .option { display: flex; align-items: center; gap: 10px; }
 .option .letter {
   flex: none;
-  width: 50px;
-  height: 50px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
   background: var(--red);
   color: var(--cream);
   font-family: var(--display);
-  font-size: 26px;
+  font-size: 24px;
   display: grid;
   place-items: center;
-  margin-right: -36px;
+  /* Inside the pill, inset like the form mock-up: 5px in, then pull the pill back under it. */
+  margin-left: 5px;
+  margin-right: -61px; /* 5 + 46 + the 10px flex gap */
   position: relative;
   z-index: 1;
+  pointer-events: none;
 }
-.option .pill-input { padding-left: 50px; }
+.option .pill-input { padding-left: 66px; }
 .correct {
   flex: none;
   display: inline-flex;
@@ -643,8 +659,8 @@ button:focus-visible, .upload:focus-within, .choice:focus-within {
   body { font-size: 16px; }
   .pill-input, .pill-area, .pill-select { font-size: 17px; padding: 12px 20px; }
   .options, .option-tools { margin-left: 0; }
-  .option .letter { width: 44px; height: 44px; font-size: 22px; margin-right: -32px; }
-  .option .pill-input { padding-left: 42px; }
+  .option .letter { width: 42px; height: 42px; font-size: 21px; margin-right: -57px; }
+  .option .pill-input { padding-left: 60px; }
   .correct { width: 42px; height: 42px; }
   .choices { grid-template-columns: 1fr; }
   .round { padding: 16px 12px 18px; border-radius: 26px; }

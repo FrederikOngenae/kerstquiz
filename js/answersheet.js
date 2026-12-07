@@ -1,7 +1,7 @@
 // Printable answer sheet (for players) and answer key (for the quizmaster), as A4 PDF.
 // Built in the browser with jsPDF; fonts and logo are embedded, nothing is uploaded.
-import { SHEET_TEXT } from './i18n.js?v=aaa790247d';
-import { cleanText } from './text.js?v=aaa790247d';
+import { SHEET_TEXT } from './i18n.js?v=e27e1f74a3';
+import { cleanText } from './text.js?v=e27e1f74a3';
 
 const MC_TYPES = ['mc', 'mc_img', 'audio'];
 const LETTERS = ['A', 'B', 'C', 'D'];

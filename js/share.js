@@ -1,8 +1,8 @@
 // The questions a visitor opted in to share (gate checkbox): only plain text questions
 // (multiple choice and open), with names masked here in the browser (mask.js).
 // They travel with the confirmation call (lead.js verifyToken) to the Make scenario.
-import { cleanText } from './text.js?v=aaa790247d';
-import { maskText, quizNameWords } from './mask.js?v=aaa790247d';
+import { cleanText } from './text.js?v=e27e1f74a3';
+import { maskText, quizNameWords } from './mask.js?v=e27e1f74a3';
 
 const SHARED_TYPES = ['mc', 'open'];
 const LETTERS = ['A', 'B', 'C', 'D'];
