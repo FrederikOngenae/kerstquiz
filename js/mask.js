@@ -1,7 +1,7 @@
 // Masks people's names and contact details in quiz text before it is shared (share.js).
 // A first pass only: Smartpresentations reviews every shared question by hand.
 // Keep non-ASCII characters in regexes as \uXXXX escapes (see CLAUDE.md).
-import { FIRST_NAMES, COLLIDING, NEVER_MASK, FAMOUS } from './names.js?v=ad8bc45fca';
+import { FIRST_NAMES, COLLIDING, NEVER_MASK, FAMOUS } from './names.js?v=aaa790247d';
 
 const TOKEN = { nl: '[naam]', en: '[name]' };
 

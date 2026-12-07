@@ -101,8 +101,11 @@ body {
   margin: 6px 0 18px;
   max-width: 11ch;
 }
-.hero .lead { margin: 0 0 22px; max-width: 34ch; color: var(--muted); font-size: 18px; }
-.hero .privacy { display: flex; gap: 10px; align-items: center; margin: 0; font-size: 14px; color: var(--muted); max-width: 40ch; }
+.hero .lead { margin: 0 0 12px; max-width: 34ch; color: var(--cream); font-size: 20px; font-weight: 600; }
+.hero .steps { margin: 0 0 22px; padding: 0; list-style: none; counter-reset: step; color: var(--muted); font-size: 17px; max-width: 40ch; }
+.hero .steps li { counter-increment: step; display: flex; gap: 12px; align-items: baseline; margin: 0 0 6px; }
+.hero .steps li::before { content: counter(step); font-family: var(--display); color: var(--cream); min-width: 1ch; }
+.hero .privacy { display: flex; gap: 10px; align-items: flex-start; margin: 0; font-size: 14px; color: var(--muted); max-width: 52ch; }
 
 /* The live cover preview: the one bold element on the page. */
 .preview {

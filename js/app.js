@@ -1,16 +1,16 @@
 // Kerstquiz builder UI. All content stays in the browser; only the email gate
 // (lead.js) sends name + email, never quiz content. The download starts after the
 // address is confirmed via the mailed link, opened in this browser.
-import { buildDeck, LIMITS } from './generator.js?v=ad8bc45fca';
-import { UI, QUESTION_TYPES } from './i18n.js?v=ad8bc45fca';
-import { collectShared, sharePayload } from './share.js?v=ad8bc45fca';
-import { extOf, videoCodec } from './media.js?v=ad8bc45fca';
-import { buildAnswerSheet } from './answersheet.js?v=ad8bc45fca';
-import { loadDraft, saveDraft, clearDraft, fileId } from './draft.js?v=ad8bc45fca';
+import { buildDeck, LIMITS } from './generator.js?v=aaa790247d';
+import { UI, QUESTION_TYPES } from './i18n.js?v=aaa790247d';
+import { collectShared, sharePayload } from './share.js?v=aaa790247d';
+import { extOf, videoCodec } from './media.js?v=aaa790247d';
+import { buildAnswerSheet } from './answersheet.js?v=aaa790247d';
+import { loadDraft, saveDraft, clearDraft, fileId } from './draft.js?v=aaa790247d';
 import {
   requestLink, verifyToken, isVerified, rememberVerified, pendingLead, setPending, clearPending, updatePendingShare,
   channel, announceVerified,
-} from './lead.js?v=ad8bc45fca';
+} from './lead.js?v=aaa790247d';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 const MC_TYPES = ['mc', 'mc_img', 'audio'];
@@ -310,6 +310,7 @@ function renderHero(T) {
       h('div', { class: 'kicker' }, 'Smartpresentations'),
       h('h1', {}, T.pageTitle),
       h('p', { class: 'lead' }, T.intro),
+      h('ol', { class: 'steps' }, ...T.introSteps.map((t) => h('li', {}, t))),
       h('p', { class: 'privacy' }, h('span', { class: 'privacy-badge' }, icon('lock', 15)), h('span', {}, T.privacy))),
     h('div', { class: 'hero-preview' },
       h('figure', { class: 'preview' },

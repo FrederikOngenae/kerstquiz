@@ -2,7 +2,7 @@
 // assets/font-metrics.json), plus the two fitting policies the deck needs:
 //   - pills shrink their text to fit
 //   - titles grow (wrap onto more lines) and push the content below them down
-import { NS, kid, kids, all } from './ooxml.js?v=ad8bc45fca';
+import { NS, kid, kids, all } from './ooxml.js?v=aaa790247d';
 
 export const EMU_PER_IN = 914400;
 export const EMU_PER_PT = 12700;
